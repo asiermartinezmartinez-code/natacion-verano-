@@ -1912,6 +1912,12 @@ window.toggle = function(id) {
   el.classList.toggle('open');
 }
 
+// OPEN FIRST SESSION BY DEFAULT
+document.addEventListener('DOMContentLoaded', () => {
+  toggle('j1');
+  loadAll();
+});
+
 // PLAYER NAMES
 window.updateNames = function() {
   const n1 = document.getElementById('p1name').value || 'Nadador 1';
@@ -1954,13 +1960,8 @@ window.saveSession = async function(id) {
   };
   try {
     await setDoc(doc(db, 'sessions', id), data);
-    // Also save names globally
-    await setDoc(doc(db, 'config', 'players'), {
-      p1name: data.p1name,
-      p2name: data.p2name
-    });
+    await setDoc(doc(db, 'config', 'players'), { p1name: data.p1name, p2name: data.p2name });
   } catch(e) { console.error('Firebase save error:', e); }
-  // Also save to localStorage as backup
   try { localStorage.setItem('swim_' + id, JSON.stringify(data)); } catch(e){}
   const msg = document.getElementById(id+'-saved');
   msg.classList.add('show');
@@ -1970,14 +1971,12 @@ window.saveSession = async function(id) {
 
 async function loadAll() {
   try {
-    // Load player names
     const configDoc = await getDoc(doc(db, 'config', 'players'));
     if (configDoc.exists()) {
       const cfg = configDoc.data();
       if (cfg.p1name) document.getElementById('p1name').value = cfg.p1name;
       if (cfg.p2name) document.getElementById('p2name').value = cfg.p2name;
     }
-    // Load all sessions
     const snap = await getDocs(collection(db, 'sessions'));
     snap.forEach(docSnap => {
       const id = docSnap.id;
@@ -1989,13 +1988,11 @@ async function loadAll() {
         if (d.p2m && document.getElementById(id+'-p2-m')) document.getElementById(id+'-p2-m').value = d.p2m;
         if (d.p2t && document.getElementById(id+'-p2-t')) document.getElementById(id+'-p2-t').value = d.p2t;
         if (d.p2n && document.getElementById(id+'-p2-n')) document.getElementById(id+'-p2-n').value = d.p2n;
-        // Cache in localStorage
         localStorage.setItem('swim_' + id, JSON.stringify(d));
       } catch(e){}
     });
   } catch(e) {
-    console.error('Firebase load error, falling back to localStorage:', e);
-    // Fallback to localStorage
+    console.error('Firebase error, using localStorage:', e);
     Object.keys(SESSION_MAP).forEach(id => {
       try {
         const raw = localStorage.getItem('swim_' + id);
@@ -2016,7 +2013,7 @@ async function loadAll() {
   rebuildLeaderboard();
 }
 
-function rebuildLeaderboard() {
+window.rebuildLeaderboard = function() {
   const rows = [];
   Object.keys(SESSION_MAP).forEach(id => {
     try {
@@ -2043,12 +2040,6 @@ function rebuildLeaderboard() {
     </tr>
   `).join('');
 }
-
-// INIT
-document.addEventListener('DOMContentLoaded', () => {
-  toggle('j1');
-  loadAll();
-});
 </script>
 
 </body>
