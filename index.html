@@ -1,1 +1,2055 @@
+<!DOCTYPE html>
 
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🏊 Plan Natación Verano 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --d: #03071e;
+  --d2: #0a0a2e;
+  --agua: #00b4d8;
+  --agua2: #0096c7;
+  --agua3: #023e8a;
+  --neon: #00f5d4;
+  --neon2: #f72585;
+  --neon3: #ffd60a;
+  --neon4: #a855f7;
+  --glass: rgba(0,180,216,0.08);
+  --glass2: rgba(255,255,255,0.04);
+  --border: rgba(0,180,216,0.2);
+  --text: #e0f4ff;
+  --text2: #a8d8ea;
+  --jun: #00f5d4;
+  --jul: #f72585;
+  --ago: #ffd60a;
+  --sep: #a855f7;
+}
+
+- { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+font-family: ‘Outfit’, sans-serif;
+background: var(–d);
+color: var(–text);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* BG bubbles */
+body::before {
+content:’’;
+position:fixed; top:0; left:0; right:0; bottom:0;
+background:
+radial-gradient(ellipse at 20% 20%, rgba(0,245,212,0.04) 0%, transparent 50%),
+radial-gradient(ellipse at 80% 60%, rgba(247,37,133,0.04) 0%, transparent 50%),
+radial-gradient(ellipse at 50% 100%, rgba(0,150,199,0.06) 0%, transparent 40%);
+pointer-events:none; z-index:0;
+}
+
+/* NAV */
+nav {
+position: sticky; top:0; z-index:100;
+background: rgba(3,7,30,0.92);
+backdrop-filter: blur(20px);
+border-bottom: 1px solid var(–border);
+padding: 0 2rem;
+display: flex; align-items: center; gap: 1rem;
+height: 60px; overflow-x: auto;
+}
+nav a {
+color: var(–text2); text-decoration: none;
+font-size: 0.78rem; font-weight: 600;
+letter-spacing: 0.12em; text-transform: uppercase;
+white-space: nowrap; padding: 0.4rem 0.8rem;
+border-radius: 20px; transition: all 0.2s;
+}
+nav a:hover { color: var(–neon); background: rgba(0,245,212,0.08); }
+nav a.jun { color: var(–jun); }
+nav a.jul { color: var(–jul); }
+nav a.ago { color: var(–ago); }
+nav a.sep { color: var(–sep); }
+.nav-brand {
+font-family: ‘Syne’, sans-serif; font-size: 1rem; font-weight: 800;
+color: var(–neon); white-space: nowrap; letter-spacing: 0.05em; margin-right: 0.5rem;
+}
+
+/* HERO */
+.hero {
+position: relative; z-index:1;
+padding: 5rem 2rem 3rem;
+text-align: center;
+max-width: 1000px; margin: 0 auto;
+}
+.hero-eyebrow {
+font-size: 0.75rem; letter-spacing: 0.35em; text-transform: uppercase;
+color: var(–neon); font-weight: 600; margin-bottom: 1rem;
+}
+.hero h1 {
+font-family: ‘Syne’, sans-serif;
+font-size: clamp(2.8rem, 7vw, 6rem);
+font-weight: 800; line-height: 1;
+letter-spacing: -0.02em;
+}
+.hero h1 em { color: var(–agua); font-style: normal; }
+.hero-sub {
+margin-top: 1.2rem; font-size: 1rem; color: var(–text2);
+max-width: 500px; margin-left: auto; margin-right: auto;
+}
+.hero-badges {
+display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.5rem;
+}
+.badge {
+padding: 0.3rem 0.9rem;
+border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+border: 1px solid; letter-spacing: 0.05em;
+}
+.badge.teal { border-color: var(–neon); color: var(–neon); background: rgba(0,245,212,0.06); }
+.badge.pink { border-color: var(–neon2); color: var(–neon2); background: rgba(247,37,133,0.06); }
+.badge.yellow { border-color: var(–neon3); color: var(–neon3); background: rgba(255,214,10,0.06); }
+.badge.purple { border-color: var(–neon4); color: var(–neon4); background: rgba(168,85,247,0.06); }
+
+/* PROGRESSION OVERVIEW */
+.overview {
+position: relative; z-index:1;
+max-width: 960px; margin: 2rem auto;
+padding: 0 1.5rem;
+}
+.prog-card {
+background: var(–glass2);
+border: 1px solid var(–border);
+border-radius: 20px; padding: 2rem;
+backdrop-filter: blur(10px);
+}
+.prog-card h3 {
+font-family: ‘Syne’, sans-serif; font-size: 1rem;
+letter-spacing: 0.2em; text-transform: uppercase;
+color: var(–neon); margin-bottom: 1.5rem;
+}
+.prog-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 1rem;
+}
+.prog-month {
+border-radius: 14px; padding: 1.2rem;
+text-align: center; position: relative; overflow: hidden;
+}
+.prog-month.jun { background: linear-gradient(135deg, rgba(0,245,212,0.1), rgba(0,245,212,0.03)); border: 1px solid rgba(0,245,212,0.25); }
+.prog-month.jul { background: linear-gradient(135deg, rgba(247,37,133,0.1), rgba(247,37,133,0.03)); border: 1px solid rgba(247,37,133,0.25); }
+.prog-month.ago { background: linear-gradient(135deg, rgba(255,214,10,0.1), rgba(255,214,10,0.03)); border: 1px solid rgba(255,214,10,0.25); }
+.prog-month.sep { background: linear-gradient(135deg, rgba(168,85,247,0.1), rgba(168,85,247,0.03)); border: 1px solid rgba(168,85,247,0.25); }
+.prog-month-label { font-family:‘Syne’,sans-serif; font-size:1.3rem; font-weight:800; }
+.prog-month.jun .prog-month-label { color: var(–jun); }
+.prog-month.jul .prog-month-label { color: var(–jul); }
+.prog-month.ago .prog-month-label { color: var(–ago); }
+.prog-month.sep .prog-month-label { color: var(–sep); }
+.prog-month-meters { font-size: 1.8rem; font-weight: 700; margin: 0.3rem 0; }
+.prog-month-range { font-size: 0.7rem; color: var(–text2); letter-spacing: 0.1em; }
+.prog-month-focus { font-size: 0.72rem; color: var(–text2); margin-top: 0.5rem; line-height: 1.5; }
+
+/* MATERIAL LEGEND */
+.material-grid {
+display: grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap: 0.6rem;
+margin-top: 1rem;
+}
+.material-item {
+background: var(–glass2); border: 1px solid var(–border);
+border-radius: 10px; padding: 0.6rem 0.5rem; text-align:center;
+font-size: 0.75rem; font-weight: 500;
+}
+.material-icon { font-size: 1.4rem; display: block; margin-bottom: 0.2rem; }
+
+/* PLAYERS */
+.players-section {
+position: relative; z-index:1;
+max-width: 960px; margin: 2rem auto; padding: 0 1.5rem;
+}
+.players-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.player-card {
+background: var(–glass2); border: 1px solid var(–border);
+border-radius: 16px; padding: 1.5rem;
+}
+.player-card h4 { font-family:‘Syne’,sans-serif; font-size: 1rem; margin-bottom: 1rem; }
+.player-card h4 span { font-size: 1.2rem; margin-right: 0.4rem; }
+.player-input {
+width: 100%; background: rgba(255,255,255,0.05);
+border: 1px solid var(–border); border-radius: 8px;
+color: var(–text); padding: 0.5rem 0.8rem; font-family: ‘Outfit’,sans-serif;
+font-size: 0.85rem; margin-bottom: 0.6rem;
+}
+.player-input:focus { outline: none; border-color: var(–neon); }
+.player-input::placeholder { color: rgba(160,200,220,0.4); }
+
+/* MONTHS */
+.month-section {
+position: relative; z-index:1;
+max-width: 960px; margin: 3rem auto; padding: 0 1.5rem;
+}
+.month-header {
+display: flex; align-items: center; gap: 1.5rem;
+margin-bottom: 2rem; padding-bottom: 1rem;
+border-bottom: 1px solid var(–border);
+}
+.month-number {
+font-family: ‘Syne’,sans-serif; font-size: 5rem; font-weight: 800;
+line-height: 1; opacity: 0.08; position: absolute; right: 1.5rem; top: -1rem;
+pointer-events: none;
+}
+.month-title { font-family: ‘Syne’,sans-serif; font-size: 2.5rem; font-weight: 800; }
+.month-header.jun .month-title { color: var(–jun); }
+.month-header.jul .month-title { color: var(–jul); }
+.month-header.ago .month-title { color: var(–ago); }
+.month-header.sep .month-title { color: var(–sep); }
+.month-meta { font-size: 0.8rem; color: var(–text2); letter-spacing: 0.1em; }
+.month-focus-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.focus-pill {
+font-size: 0.68rem; padding: 0.2rem 0.7rem; border-radius: 20px; font-weight: 600;
+letter-spacing: 0.08em; text-transform: uppercase;
+}
+
+/* SESSION CARD */
+.session {
+background: rgba(255,255,255,0.02);
+border: 1px solid var(–border);
+border-radius: 20px; margin-bottom: 1.5rem;
+overflow: hidden; transition: border-color 0.3s;
+}
+.session:hover { border-color: rgba(0,180,216,0.4); }
+.session-top {
+padding: 1.2rem 1.5rem;
+display: flex; align-items: center; gap: 1rem;
+cursor: pointer; user-select: none;
+position: relative;
+}
+.session-top::after {
+content: ‘▾’; position: absolute; right: 1.5rem;
+font-size: 1rem; color: var(–text2);
+transition: transform 0.3s;
+}
+.session.open .session-top::after { transform: rotate(180deg); }
+.session-num {
+font-family: ‘Syne’,sans-serif; font-size: 1.8rem; font-weight: 800;
+opacity: 0.3; min-width: 2rem;
+}
+.session-info h3 {
+font-family: ‘Syne’,sans-serif; font-size: 1.1rem; font-weight: 700;
+}
+.session-info .s-meta { font-size: 0.75rem; color: var(–text2); letter-spacing: 0.08em; margin-top: 0.15rem; }
+.session-meters {
+margin-left: auto; margin-right: 2.5rem;
+font-family: ‘Syne’,sans-serif; font-size: 1.5rem; font-weight: 800;
+}
+.session.jun .session-meters { color: var(–jun); }
+.session.jul .session-meters { color: var(–jul); }
+.session.ago .session-meters { color: var(–ago); }
+.session.sep .session-meters { color: var(–sep); }
+
+.session-body {
+display: none; padding: 0 1.5rem 1.5rem;
+border-top: 1px solid var(–border);
+}
+.session.open .session-body { display: block; }
+
+/* BLOCKS */
+.block {
+border-left: 3px solid;
+padding: 1rem 1.2rem; border-radius: 0 12px 12px 0;
+margin-top: 1rem;
+}
+.block.cal { border-color: var(–neon3); background: rgba(255,214,10,0.04); }
+.block.tec { border-color: var(–agua); background: rgba(0,180,216,0.04); }
+.block.vel { border-color: var(–neon2); background: rgba(247,37,133,0.04); }
+.block.est { border-color: var(–neon4); background: rgba(168,85,247,0.04); }
+.block.fon { border-color: #2ecc71; background: rgba(46,204,113,0.04); }
+.block.flo { border-color: #f39c12; background: rgba(243,156,18,0.04); }
+.block.jue { border-color: var(–neon2); background: rgba(247,37,133,0.06); }
+.block.enf { border-color: #27ae60; background: rgba(39,174,96,0.04); }
+.block.mat { border-color: var(–neon); background: rgba(0,245,212,0.04); }
+
+.block-title {
+font-family: ‘Syne’,sans-serif; font-size: 0.9rem;
+letter-spacing: 0.1em; display: flex; align-items: center; gap: 0.4rem;
+margin-bottom: 0.6rem; text-transform: uppercase; flex-wrap: wrap;
+}
+.block-m { margin-left: auto; background: rgba(255,255,255,0.06); border-radius: 8px; padding: 0.1rem 0.5rem; font-size: 0.7rem; font-family:‘Outfit’,sans-serif; text-transform:none; font-weight:700; letter-spacing:0.05em; }
+
+.exs { list-style: none; }
+.exs li { font-size: 0.85rem; padding: 0.3rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); line-height: 1.5; display: flex; gap: 0.5rem; align-items: flex-start; }
+.exs li:last-child { border-bottom: none; }
+.exs li::before { content:’›’; color: var(–agua); font-size: 1rem; flex-shrink:0; margin-top:0.05rem; }
+.exs li strong { color: var(–neon); }
+
+/* MATERIAL TAGS */
+.mat-tag {
+display: inline-block; font-size: 0.65rem; padding: 0.1rem 0.5rem;
+border-radius: 6px; font-weight: 700; letter-spacing: 0.05em; margin-right: 0.2rem;
+text-transform: uppercase;
+}
+.mt-tabla { background: rgba(0,180,216,0.2); color: var(–agua); }
+.mt-palas { background: rgba(247,37,133,0.2); color: var(–neon2); }
+.mt-pull { background: rgba(168,85,247,0.2); color: var(–neon4); }
+.mt-aletas { background: rgba(0,245,212,0.2); color: var(–neon); }
+.mt-paletas { background: rgba(255,214,10,0.2); color: var(–neon3); }
+.mt-libre { background: rgba(46,204,113,0.15); color: #2ecc71; }
+
+/* DIAGRAMS */
+.diag { background: rgba(255,255,255,0.03); border: 1px solid rgba(0,180,216,0.15); border-radius: 12px; padding: 0.8rem; margin-top: 0.8rem; text-align:center; }
+.diag p { font-size: 0.7rem; color: var(–agua); font-weight:600; letter-spacing:0.1em; text-transform:uppercase; margin-top:0.4rem; }
+.diags-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.8rem; }
+@media(max-width:500px){ .diags-2 { grid-template-columns: 1fr; } }
+
+/* TIP BOX */
+.tip {
+background: rgba(0,245,212,0.05); border: 1px solid rgba(0,245,212,0.15);
+border-radius: 10px; padding: 0.7rem 1rem; font-size: 0.82rem;
+margin-top: 0.8rem; display: flex; gap: 0.6rem; line-height: 1.5;
+}
+.tip-i { font-size: 1rem; flex-shrink:0; }
+.tip.game { background: rgba(247,37,133,0.06); border-color: rgba(247,37,133,0.2); }
+
+/* GAME CARD */
+.game-card {
+background: linear-gradient(135deg, rgba(247,37,133,0.08), rgba(168,85,247,0.05));
+border: 1px solid rgba(247,37,133,0.25); border-radius: 12px; padding: 1rem;
+margin-top: 0.8rem;
+}
+.game-title { font-family:‘Syne’,sans-serif; font-size: 0.95rem; color: var(–neon2); margin-bottom: 0.5rem; }
+.game-rules { font-size: 0.82rem; color: var(–text2); line-height: 1.6; }
+.game-rules li { margin-left: 1rem; margin-top: 0.2rem; }
+
+/* TRACKER */
+.tracker {
+background: rgba(255,255,255,0.02); border: 1px solid var(–border);
+border-radius: 12px; padding: 1rem; margin-top: 1rem;
+}
+.tracker h5 { font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(–text2); margin-bottom: 0.8rem; }
+.tracker-row { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 0.6rem; flex-wrap: wrap; }
+.tracker-label { font-size: 0.78rem; color: var(–text2); min-width: 80px; }
+.track-inp {
+background: rgba(255,255,255,0.05); border: 1px solid var(–border);
+border-radius: 8px; color: var(–text); padding: 0.35rem 0.7rem;
+font-family:‘Outfit’,sans-serif; font-size: 0.82rem; width: 90px;
+}
+.track-inp:focus { outline: none; border-color: var(–neon); }
+.track-inp::placeholder { color: rgba(160,200,220,0.35); }
+.save-btn {
+background: linear-gradient(135deg, rgba(0,245,212,0.15), rgba(0,180,216,0.1));
+border: 1px solid rgba(0,245,212,0.3); color: var(–neon);
+border-radius: 8px; padding: 0.35rem 1rem; font-size: 0.78rem; font-weight:600;
+cursor: pointer; font-family:‘Outfit’,sans-serif; transition: all 0.2s; letter-spacing: 0.05em;
+}
+.save-btn:hover { background: rgba(0,245,212,0.2); }
+.saved-msg { font-size: 0.72rem; color: var(–neon); opacity:0; transition: opacity 0.3s; }
+.saved-msg.show { opacity:1; }
+
+/* TOTAL ROW */
+.total-row {
+display: flex; justify-content: flex-end; align-items: center; gap: 0.8rem;
+margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(–border);
+font-family:‘Syne’,sans-serif; font-size: 1.6rem; font-weight:800;
+}
+.total-row span { font-family:‘Outfit’,sans-serif; font-size: 0.75rem; color: var(–text2); font-weight:500; letter-spacing: 0.15em; text-transform: uppercase; }
+
+/* LEADERBOARD */
+.lb-section {
+position: relative; z-index:1;
+max-width: 960px; margin: 3rem auto; padding: 0 1.5rem;
+}
+.lb-card {
+background: var(–glass2); border: 1px solid var(–border);
+border-radius: 20px; padding: 2rem;
+}
+.lb-card h3 { font-family:‘Syne’,sans-serif; font-size: 1.2rem; margin-bottom: 1.5rem; }
+#lb-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+#lb-table th {
+text-align: left; padding: 0.5rem 0.8rem; font-size: 0.7rem;
+letter-spacing: 0.12em; text-transform: uppercase; color: var(–text2);
+border-bottom: 1px solid var(–border);
+}
+#lb-table td { padding: 0.5rem 0.8rem; border-bottom: 1px solid rgba(255,255,255,0.03); }
+#lb-table tr:last-child td { border-bottom: none; }
+.lb-name { font-weight: 600; color: var(–neon); }
+
+/* FOOTER */
+footer {
+position: relative; z-index:1; text-align:center;
+padding: 3rem 1rem; font-size: 0.75rem; color: var(–text2);
+letter-spacing: 0.1em; border-top: 1px solid var(–border);
+margin-top: 4rem;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(–d); }
+::-webkit-scrollbar-thumb { background: rgba(0,180,216,0.3); border-radius: 3px; }
+
+/* WAVE ANIM */
+@keyframes wave { 0%,100%{transform:translateX(0)} 50%{transform:translateX(-30px)} }
+.wave-anim { animation: wave 8s ease-in-out infinite; }
+
+@media(max-width:640px){
+.players-row { grid-template-columns:1fr; }
+.prog-grid { grid-template-columns: 1fr 1fr; }
+.hero h1 { font-size: 2.5rem; }
+.month-title { font-size: 1.8rem; }
+}
+</style>
+
+</head>
+<body>
+
+<nav>
+  <span class="nav-brand">🏊 SWIM26</span>
+  <a href="#jugadores">Jugadores</a>
+  <a href="#junio" class="jun">Junio</a>
+  <a href="#julio" class="jul">Julio</a>
+  <a href="#agosto" class="ago">Agosto</a>
+  <a href="#septiembre" class="sep">Septiembre</a>
+  <a href="#marcas">🏆 Marcas</a>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+  <p class="hero-eyebrow">Plan de Entrenamiento · Verano 2026</p>
+  <h1>NATACIÓN<br><em>VERANO</em></h1>
+  <p class="hero-sub">16 sesiones · Junio → Septiembre · Para dos atletas de 23 años</p>
+  <div class="hero-badges">
+    <span class="badge teal">📈 1200m → 2400m</span>
+    <span class="badge pink">🎯 4 Estilos Completos</span>
+    <span class="badge yellow">🏋️ Material Profesional</span>
+    <span class="badge purple">⚡ Juegos de Reacción</span>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+
+<section class="overview">
+  <div class="prog-card">
+    <h3>📊 Progresión del plan</h3>
+    <div class="prog-grid">
+      <div class="prog-month jun">
+        <div class="prog-month-label">JUNIO</div>
+        <div class="prog-month-meters">1300–1600m</div>
+        <div class="prog-month-range">4 miércoles</div>
+        <div class="prog-month-focus">Técnica avanzada · Braza y mariposa · Tabla y aletas · Floatabilidad</div>
+      </div>
+      <div class="prog-month jul">
+        <div class="prog-month-label">JULIO</div>
+        <div class="prog-month-meters">1700–2000m</div>
+        <div class="prog-month-range">4 miércoles</div>
+        <div class="prog-month-focus">Fondo aeróbico · Palas y pull · Velocidad explosiva · 1er IM completo</div>
+      </div>
+      <div class="prog-month ago">
+        <div class="prog-month-label">AGOSTO</div>
+        <div class="prog-month-meters">2100–2400m</div>
+        <div class="prog-month-range">4 miércoles</div>
+        <div class="prog-month-focus">Resistencia real · Mariposa completa · Juegos cabeza a cabeza · Series largas</div>
+      </div>
+      <div class="prog-month sep">
+        <div class="prog-month-label">SEPTIEMBRE</div>
+        <div class="prog-month-meters">2200–2400m</div>
+        <div class="prog-month-range">4 miércoles</div>
+        <div class="prog-month-focus">Consolidación total · Test de marca · IM 400m · Superación personal</div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem">
+      <p style="font-size:0.75rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--neon); margin-bottom:0.8rem">🏋️ Material necesario</p>
+      <div class="material-grid">
+        <div class="material-item"><span class="material-icon">🏊</span>Tabla de natación</div>
+        <div class="material-item"><span class="material-icon">🤿</span>Aletas cortas</div>
+        <div class="material-item"><span class="material-icon">🖐️</span>Palas de mano</div>
+        <div class="material-item"><span class="material-icon">🫧</span>Pull buoy</div>
+        <div class="material-item"><span class="material-icon">🥽</span>Gafas de piscina</div>
+        <div class="material-item"><span class="material-icon">⌚</span>Reloj de piscina</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JUGADORES -->
+
+<section class="players-section" id="jugadores">
+  <div class="prog-card">
+    <h3 style="font-family:'Syne',sans-serif; font-size:1rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--neon); margin-bottom:1rem">👥 Registra a los dos nadadores</h3>
+    <div class="players-row">
+      <div class="player-card">
+        <h4><span>🔵</span> Nadador 1</h4>
+        <input class="player-input" id="p1name" type="text" placeholder="Nombre del Nadador 1" oninput="updateNames()">
+        <input class="player-input" id="p1base" type="text" placeholder="Marca de referencia (ej: 100m en 1:45)">
+      </div>
+      <div class="player-card">
+        <h4><span>🔴</span> Nadador 2</h4>
+        <input class="player-input" id="p2name" type="text" placeholder="Nombre del Nadador 2" oninput="updateNames()">
+        <input class="player-input" id="p2base" type="text" placeholder="Marca de referencia (ej: 100m en 1:52)">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ JUNIO ═══════════════ -->
+
+<section class="month-section" id="junio">
+  <div style="position:relative">
+    <div class="month-header jun" style="position:relative">
+      <div>
+        <div class="month-title">JUNIO</div>
+        <div class="month-meta">📅 4 Miércoles · 3, 10, 17, 24 de Junio 2026</div>
+        <div class="month-focus-pills" style="margin-top:0.4rem">
+          <span class="badge teal" style="font-size:0.65rem">Técnica de brazada</span>
+          <span class="badge teal" style="font-size:0.65rem">Aletas + Tabla</span>
+          <span class="badge teal" style="font-size:0.65rem">Flotabilidad</span>
+          <span class="badge teal" style="font-size:0.65rem">Juego: reacción</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JUNIO S1 -->
+
+  <div class="session jun" id="j1">
+    <div class="session-top" onclick="toggle('j1')">
+      <div class="session-num">01</div>
+      <div class="session-info">
+        <h3>Retoma y Activación · Técnica de Entrada</h3>
+        <div class="s-meta">📅 Miércoles 3 de junio · Tabla · Aletas</div>
+      </div>
+      <div class="session-meters">1300m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">250m</span></div>
+        <ul class="exs">
+          <li>4×50m crol suave — ritmo 60%, respiración cada 3 brazadas</li>
+          <li>2×25m espalda + 2×25m braza suave — movilidad completa</li>
+        </ul>
+      </div>
+      <div class="block tec">
+        <div class="block-title">🔬 Técnica: Entrada y Deslizamiento Perfecto<span class="block-m">350m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-tabla">tabla</span><strong>Patada alta frecuencia:</strong> tabla extendida, cabeza dentro, 6 tiempos por ciclo. 4×50m con 30s descanso</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>Drill "Torpedo" con aletas:</strong> impulso de pared en posición hidrodinámica. Objetivo: superar 8m antes de primera brazada. 6×25m</li>
+          <li><strong>Drill "Entrada con aguja":</strong> en crol, la mano entra al agua como una aguja — pulgar primero, brazo extendido, sin salpicadura. 4×25m con pausa de 3 seg al frente</li>
+        </ul>
+        <div class="diags-2">
+          <div class="diag">
+            <svg viewBox="0 0 200 85" xmlns="http://www.w3.org/2000/svg" width="100%">
+              <defs><linearGradient id="ag1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#00f5d4" stop-opacity="0.3"/><stop offset="100%" stop-color="#0096c7" stop-opacity="0.1"/></linearGradient></defs>
+              <!-- Water -->
+              <path d="M0 45 Q50 38 100 45 Q150 52 200 45" stroke="#00b4d8" stroke-width="1" fill="none" opacity="0.5"/>
+              <!-- Body torpedo -->
+              <ellipse cx="100" cy="44" rx="65" ry="12" fill="url(#ag1)" stroke="#00f5d4" stroke-width="1" opacity="0.6"/>
+              <circle cx="163" cy="44" r="7" fill="#f4a261"/>
+              <line x1="38" y1="44" x2="155" y2="44" stroke="#00f5d4" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Distance marker -->
+              <line x1="15" y1="55" x2="15" y2="70" stroke="#00f5d4" stroke-width="1" opacity="0.5"/>
+              <line x1="95" y1="55" x2="95" y2="70" stroke="#00f5d4" stroke-width="1" opacity="0.5"/>
+              <line x1="15" y1="63" x2="95" y2="63" stroke="#00f5d4" stroke-width="1" stroke-dasharray="3,2"/>
+              <text x="55" y="60" text-anchor="middle" font-size="8" fill="#00f5d4" font-family="Outfit,sans-serif">≥ 8 metros</text>
+              <text x="100" y="78" text-anchor="middle" font-size="9" fill="#00b4d8" font-family="Outfit,sans-serif" font-weight="600">TORPEDO CON ALETAS</text>
+            </svg>
+          </div>
+          <div class="diag">
+            <svg viewBox="0 0 200 85" xmlns="http://www.w3.org/2000/svg" width="100%">
+              <!-- Water surface -->
+              <line x1="0" y1="35" x2="200" y2="35" stroke="#00b4d8" stroke-width="1" stroke-dasharray="4,3" opacity="0.4"/>
+              <!-- Arm above water -->
+              <path d="M60 15 L90 30 L100 35" stroke="#00f5d4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <!-- Needle entry -->
+              <path d="M100 35 L105 55" stroke="#00f5d4" stroke-width="2" stroke-linecap="round"/>
+              <!-- Splash (bad) -->
+              <path d="M140 35 L150 20 M140 35 L155 30 M140 35 L148 25" stroke="#f72585" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+              <line x1="130" y1="35" x2="160" y2="35" stroke="#f72585" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+              <circle cx="145" cy="35" r="8" fill="none" stroke="#f72585" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.6"/>
+              <!-- Labels -->
+              <text x="100" y="72" text-anchor="middle" font-size="8" fill="#00f5d4" font-family="Outfit,sans-serif" font-weight="600">✓ Entrada aguja</text>
+              <text x="155" y="60" text-anchor="middle" font-size="8" fill="#f72585" font-family="Outfit,sans-serif">✗ Con splash</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="block mat">
+        <div class="block-title">🏋️ Con Material: Fuerza de Piernas<span class="block-m">300m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>Crol con aletas a máxima potencia:</strong> 6×50m al 90% solo piernas — sientes el extra de fuerza que dan. Descanso 45s</li>
+          <li><span class="mat-tag mt-tabla">tabla</span><strong>Patada espalda con tabla en pecho:</strong> 4×25m — cabeza relajada, ojos al techo, patada suave</li>
+        </ul>
+      </div>
+      <div class="block flo">
+        <div class="block-title">🫧 Flotabilidad: Equilibrio y Control<span class="block-m">150m</span></div>
+        <ul class="exs">
+          <li><strong>Flotación vertical:</strong> en zona profunda, mantener cabeza fuera solo con patada. 3×30 segundos cada uno</li>
+          <li><strong>Estrella de mar boca arriba:</strong> brazos y piernas abiertos, dejar que el cuerpo flote sin ayuda. 4×20s — no mover nada</li>
+          <li><strong>Drowned man to float:</strong> hundirse en posición fetal, luego abrir brazos y subir como estrella. 5 repeticiones</li>
+        </ul>
+        <div class="tip"><span class="tip-i">💡</span><div><strong>Clave flotabilidad:</strong> El pulmón lleno es tu ancla natural. Una inspiración profunda eleva automáticamente el cuerpo 3–4 cm en la superficie.</div></div>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego de Reacción: SEMÁFORO<span class="block-m">150m</span></div>
+        <div class="game-card">
+          <div class="game-title">🚦 SEMÁFORO ACUÁTICO</div>
+          <div class="game-rules">
+            Los dos en la misma salida. Un árbitro (o por turnos) dice los colores:<br><br>
+            <ul>
+              <li>🔴 <strong>Rojo</strong> → parar inmediatamente (aunque estés a mitad de largo)</li>
+              <li>🟡 <strong>Amarillo</strong> → nadar a cámara lenta</li>
+              <li>🟢 <strong>Verde</strong> → sprint máximo</li>
+            </ul><br>
+            6 largos de 25m. El que gane más largos gana la ronda. ¡3 rondas totales!
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m a elección de estilo — respiración profunda, sin reloj</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro de sesión — 3 Jun</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-j1">🔵 Nadador 1</span>
+          <input class="track-inp" id="j1-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j1-p1-t" type="text" placeholder="100m tiempo">
+          <input class="track-inp" id="j1-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-j1">🔴 Nadador 2</span>
+          <input class="track-inp" id="j1-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j1-p2-t" type="text" placeholder="100m tiempo">
+          <input class="track-inp" id="j1-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('j1')">💾 Guardar</button>
+          <span class="saved-msg" id="j1-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 1300 m</div>
+    </div>
+  </div>
+
+  <!-- JUNIO S2 -->
+
+  <div class="session jun" id="j2">
+    <div class="session-top" onclick="toggle('j2')">
+      <div class="session-num">02</div>
+      <div class="session-info">
+        <h3>Potencia de Brazada · Palas + Pull</h3>
+        <div class="s-meta">📅 Miércoles 10 de junio · Palas · Pull buoy</div>
+      </div>
+      <div class="session-meters">1400m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">250m</span></div>
+        <ul class="exs">
+          <li>200m IM suave (50 cada estilo) + 50m crol respirando cada 5</li>
+        </ul>
+      </div>
+      <div class="block tec">
+        <div class="block-title">🔬 Técnica: Tirón con Alta Palanca<span class="block-m">300m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><strong>Crol con palas:</strong> las palas amplifican cada error — si el codo cae, lo notarás. 4×50m foco en High-Elbow. Descanso 45s</li>
+          <li><span class="mat-tag mt-pull">pull buoy</span><strong>Pull sin piernas:</strong> pull buoy entre los muslos, solo brazos. Foco absoluto en la fase de agarre. 4×50m</li>
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>Combinado palas + pull:</strong> máxima potencia de brazada sin resistencia de piernas. 2×50m</li>
+        </ul>
+        <div class="diag" style="max-width:380px; margin: 0.8rem auto 0">
+          <svg viewBox="0 0 380 95" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <text x="190" y="14" text-anchor="middle" font-size="9" fill="#00b4d8" font-family="Outfit,sans-serif" font-weight="700" letter-spacing="1">POSICIÓN HIGH-ELBOW (CODO ALTO)</text>
+            <!-- Water -->
+            <line x1="10" y1="45" x2="370" y2="45" stroke="#00b4d8" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
+            <!-- CORRECTO -->
+            <text x="85" y="28" text-anchor="middle" font-size="8" fill="#00f5d4" font-family="Outfit,sans-serif" font-weight="700">✓ CORRECTO</text>
+            <circle cx="100" cy="45" r="7" fill="#f4a261"/>
+            <!-- High elbow -->
+            <path d="M100 45 L85 35 L60 48 L45 58" stroke="#00f5d4" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="85" cy="35" r="4" fill="#00f5d4" opacity="0.6"/>
+            <text x="60" y="75" text-anchor="middle" font-size="8" fill="#00f5d4" font-family="Outfit,sans-serif">Codo alto</text>
+            <!-- INCORRECTO -->
+            <text x="275" y="28" text-anchor="middle" font-size="8" fill="#f72585" font-family="Outfit,sans-serif" font-weight="700">✗ INCORRECTO</text>
+            <circle cx="285" cy="45" r="7" fill="#f4a261"/>
+            <!-- Dropping elbow -->
+            <path d="M285 45 L275 52 L255 50 L240 58" stroke="#f72585" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <circle cx="275" cy="52" r="4" fill="#f72585" opacity="0.6"/>
+            <text x="255" y="75" text-anchor="middle" font-size="8" fill="#f72585" font-family="Outfit,sans-serif">Codo caído</text>
+            <!-- Arrow between -->
+            <path d="M140 50 L190 50" stroke="rgba(255,255,255,0.2)" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="165" y="48" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.3)" font-family="Outfit,sans-serif">vs</text>
+          </svg>
+        </div>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ Velocidad: Series Progresivas<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li><strong>8×50m progresivo:</strong> par →suave, impar → sprint. Descanso 40s</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>4×25m sprint con aletas:</strong> máxima velocidad posible — siente el umbral anaeróbico. Descanso 1 min</li>
+        </ul>
+      </div>
+      <div class="block est">
+        <div class="block-title">🌊 Estilos: Braza Técnica Avanzada<span class="block-m">200m</span></div>
+        <ul class="exs">
+          <li><strong>Drill "2 patadas 1 brazada":</strong> dos patadas de rana por cada brazada — exagera el deslizamiento. 4×25m</li>
+          <li><strong>Braza sueca (head-up):</strong> nadar braza con cabeza fuera del agua. Fortalece cuello y mejora posición. 2×25m</li>
+          <li><strong>2×50m braza completa:</strong> foco en el deslizamiento — contar cuántos ciclos de brazada necesitas para cruzar el largo (menos = mejor)</li>
+        </ul>
+        <div class="tip"><span class="tip-i">🐸</span><div><strong>Clave braza:</strong> La posición hidrodinámica entre ciclos (cuerpo recto, brazos extendidos) puede durar 0.5–1 segundo. Ese deslizamiento es donde se gana velocidad real.</div></div>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: CONTEO DE BRAZADAS<span class="block-m">100m</span></div>
+        <div class="game-card">
+          <div class="game-title">🔢 BATALLA DE EFICIENCIA</div>
+          <div class="game-rules">
+            Cada uno hace 4×25m crol contando sus brazadas por largo. El que haga el largo en MENOS brazadas (sin reducir velocidad) gana el punto. 
+            <br><br>Registro: anotar el número de brazadas de cada uno en cada largo. Al final, el que tenga menor media, gana.
+            <br><br><strong>Bonus:</strong> si alguien bate su propio récord de brazadas en el mes, +3 puntos.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">150m</span></div>
+        <ul class="exs"><li>2×50m espalda muy suave + 2×25m braza a placer</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro de sesión — 10 Jun</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-j2">🔵 Nadador 1</span>
+          <input class="track-inp" id="j2-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j2-p1-t" type="text" placeholder="100m tiempo">
+          <input class="track-inp" id="j2-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-j2">🔴 Nadador 2</span>
+          <input class="track-inp" id="j2-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j2-p2-t" type="text" placeholder="100m tiempo">
+          <input class="track-inp" id="j2-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('j2')">💾 Guardar</button>
+          <span class="saved-msg" id="j2-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 1400 m</div>
+    </div>
+  </div>
+
+  <!-- JUNIO S3 -->
+
+  <div class="session jun" id="j3">
+    <div class="session-top" onclick="toggle('j3')">
+      <div class="session-num">03</div>
+      <div class="session-info">
+        <h3>Fondo Base · Mariposa Primeros Pasos</h3>
+        <div class="s-meta">📅 Miércoles 17 de junio · Aletas · Pull</div>
+      </div>
+      <div class="session-meters">1500m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">300m</span></div>
+        <ul class="exs">
+          <li>300m IM (75 cada estilo) a ritmo cómodo — primer fondo suave del programa</li>
+        </ul>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Fondo Aeróbico Progresivo<span class="block-m">500m</span></div>
+        <ul class="exs">
+          <li><strong>500m continuos sin parar</strong> — divididos en: 200m crol suave → 100m espalda → 100m braza → 100m crol al 70%. Solo descanso en virajes si es necesario</li>
+          <li>Objetivo: mantener ritmo conversacional (puedes hablar con el compañero en los virajes)</li>
+          <li>Cada uno toma su tiempo — registrar después</li>
+        </ul>
+        <div class="tip"><span class="tip-i">❤️</span><div><strong>Zona aeróbica:</strong> Deberías poder pronunciar frases cortas. Si no puedes hablar nada, baja el ritmo. Si puedes cantar, súbelo.</div></div>
+      </div>
+      <div class="block tec">
+        <div class="block-title">🔬 Técnica: Mariposa — Ondulación y Patada<span class="block-m">300m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>Delfín submarino con aletas:</strong> impulso de pared, 10 ondulaciones debajo del agua antes de salir. 6×25m</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>Mariposa solo piernas con aletas:</strong> brazos extendidos, dos ondulaciones (una al entrar brazos imaginarios, otra al salir). 4×25m</li>
+          <li><strong>Mariposa 3+3:</strong> 3 ciclos de mariposa, pausa flotando 3 seg, 3 ciclos más. Evita el agotamiento. 4×25m</li>
+        </ul>
+        <div class="diag" style="max-width:380px; margin:0.8rem auto 0">
+          <svg viewBox="0 0 380 100" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <text x="190" y="13" text-anchor="middle" font-size="9" fill="#00b4d8" font-family="Outfit,sans-serif" font-weight="700" letter-spacing="1">CICLO MARIPOSA — DOS PATADAS DE DELFÍN</text>
+            <!-- Wave body -->
+            <path d="M30 50 Q60 35 90 50 Q120 65 150 50 Q180 35 210 50 Q240 65 270 50 Q300 35 330 50" stroke="#a855f7" stroke-width="2" fill="none"/>
+            <!-- Kick markers -->
+            <circle cx="60" cy="38" r="5" fill="#a855f7" opacity="0.5"/>
+            <circle cx="210" cy="38" r="5" fill="#a855f7" opacity="0.5"/>
+            <text x="60" y="28" text-anchor="middle" font-size="8" fill="#a855f7" font-family="Outfit,sans-serif">Patada 1</text>
+            <text x="210" y="28" text-anchor="middle" font-size="8" fill="#a855f7" font-family="Outfit,sans-serif">Patada 2</text>
+            <!-- Arm cycles -->
+            <path d="M30 50 Q60 20 90 50" stroke="#00f5d4" stroke-width="2.5" fill="none" stroke-dasharray="5,3"/>
+            <path d="M150 50 Q180 20 210 50" stroke="#00f5d4" stroke-width="2.5" fill="none" stroke-dasharray="5,3"/>
+            <text x="60" y="82" text-anchor="middle" font-size="7.5" fill="#00f5d4" font-family="Outfit,sans-serif">Entrada brazos</text>
+            <text x="180" y="82" text-anchor="middle" font-size="7.5" fill="#00f5d4" font-family="Outfit,sans-serif">Empuje brazos</text>
+          </svg>
+        </div>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: CARRERA DE ESTILOS<span class="block-m">250m</span></div>
+        <div class="game-card">
+          <div class="game-title">🏁 RELAY INDIVIDUAL DE ESTILOS</div>
+          <div class="game-rules">
+            Cada uno nada 4×25m de estilos (1 por estilo). Se mide el tiempo total de los 100m. Se repite 2 veces. El que tenga menor tiempo en la suma total gana la sesión.<br><br>
+            Orden: Mariposa → Espalda → Braza → Crol<br><br>
+            <strong>Regla trampa:</strong> si no puedes completar el largo de mariposa, puedes hacer los últimos 10m con crol, pero sumas 10 segundos de penalización.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">150m</span></div>
+        <ul class="exs"><li>6×25m — un estilo diferente en cada largo, muy suave</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro de sesión — 17 Jun</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-j3">🔵 Nadador 1</span>
+          <input class="track-inp" id="j3-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j3-p1-t" type="text" placeholder="500m tiempo">
+          <input class="track-inp" id="j3-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-j3">🔴 Nadador 2</span>
+          <input class="track-inp" id="j3-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j3-p2-t" type="text" placeholder="500m tiempo">
+          <input class="track-inp" id="j3-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('j3')">💾 Guardar</button>
+          <span class="saved-msg" id="j3-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 1500 m</div>
+    </div>
+  </div>
+
+  <!-- JUNIO S4 -->
+
+  <div class="session jun" id="j4">
+    <div class="session-top" onclick="toggle('j4')">
+      <div class="session-num">04</div>
+      <div class="session-info">
+        <h3>Integración Total · Cierre de Junio</h3>
+        <div class="s-meta">📅 Miércoles 24 de junio · Todo el material</div>
+      </div>
+      <div class="session-meters">1600m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">300m</span></div>
+        <ul class="exs"><li>300m IM a ritmo cómodo + movilidad dinámica en pared (tobillo, hombro, cadera)</li></ul>
+      </div>
+      <div class="block tec">
+        <div class="block-title">🔬 Técnica: Viraje Flip Turn (Voltereta)<span class="block-m">300m</span></div>
+        <ul class="exs">
+          <li><strong>Voltereta sin pared:</strong> en zona profunda, hacer una voltereta adelante sin tocar nada. 5 repeticiones — control de orientación</li>
+          <li><strong>Viraje flip:</strong> aproximarse a la pared a 1.5m, dar la voltereta, piés en la pared, impulso torpedo. 8×25m (el foco es el viraje, no el largo)</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>Viraje flip con aletas:</strong> el impulso de salida es brutal con aletas. 4×50m</li>
+        </ul>
+        <div class="tip"><span class="tip-i">🌀</span><div><strong>Clave flip turn:</strong> Empieza la voltereta cuando los dedos toquen la línea T del fondo (a ~1.5m de la pared). Si ves la pared ya fue tarde.</div></div>
+      </div>
+      <div class="block mat">
+        <div class="block-title">🏋️ Bloque Material Completo<span class="block-m">500m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>200m palas + pull:</strong> 4×50m — máxima eficiencia de brazada sin piernas</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>100m sprint con aletas:</strong> 4×25m al 95% — cronometrar cada uno</li>
+          <li><span class="mat-tag mt-tabla">tabla</span><strong>200m tabla mixto:</strong> 4×50m alternando patada crol/espalda</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 GRAN JUEGO DE JUNIO: DUELO 100m<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">⚔️ DUELO DE 100 METROS — MEJOR DE 3</div>
+          <div class="game-rules">
+            Tres rounds de 100m crol. Salida simultánea desde la pared. El que llegue primero gana el round.<br><br>
+            <strong>Handicap inteligente:</strong> si uno claramente es más rápido, el más lento sale 3 segundos antes. Objetivo: que sea competido.<br><br>
+            Registrar los tiempos de cada round. Estos son las marcas de referencia para comparar en septiembre.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m muy suave — respirar y hablar de la sesión</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro de sesión — 24 Jun · 🏆 Duelo 100m</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-j4">🔵 Nadador 1</span>
+          <input class="track-inp" id="j4-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j4-p1-t" type="text" placeholder="100m tiempo">
+          <input class="track-inp" id="j4-p1-n" type="text" placeholder="rounds ganados">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-j4">🔴 Nadador 2</span>
+          <input class="track-inp" id="j4-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="j4-p2-t" type="text" placeholder="100m tiempo">
+          <input class="track-inp" id="j4-p2-n" type="text" placeholder="rounds ganados">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('j4')">💾 Guardar</button>
+          <span class="saved-msg" id="j4-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 1600 m</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ JULIO ═══════════════ -->
+
+<section class="month-section" id="julio">
+  <div class="month-header jul" style="position:relative">
+    <div>
+      <div class="month-title">JULIO</div>
+      <div class="month-meta">📅 4 Miércoles · 1, 8, 15, 22 de Julio 2026</div>
+      <div class="month-focus-pills" style="margin-top:0.4rem">
+        <span class="badge pink" style="font-size:0.65rem">Fondo real 1000m+</span>
+        <span class="badge pink" style="font-size:0.65rem">Palas + Pull avanzado</span>
+        <span class="badge pink" style="font-size:0.65rem">IM 200m completo</span>
+        <span class="badge pink" style="font-size:0.65rem">Velocidad explosiva</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="session jul" id="jl1">
+    <div class="session-top" onclick="toggle('jl1')">
+      <div class="session-num">05</div>
+      <div class="session-info">
+        <h3>Fondo Aeróbico Real · 700m Continuos</h3>
+        <div class="s-meta">📅 Miércoles 1 de julio · Pull · Palas</div>
+      </div>
+      <div class="session-meters">1700m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">300m</span></div>
+        <ul class="exs"><li>200m crol ritmo suave + 4×25m de activación (1 crol, 1 esp, 1 braza, 1 mariposa suave)</li></ul>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Fondo Principal: 700m Continuos<span class="block-m">700m</span></div>
+        <ul class="exs">
+          <li><strong>700m sin parar:</strong> 300m crol al 65% → 200m alternando estilos a elección → 200m crol al 70%</li>
+          <li>Solo se permite descanso de 10s en la mitad (si es necesario)</li>
+          <li>Registrar tiempo total de los 700m — esta será la marca de referencia aeróbica</li>
+        </ul>
+      </div>
+      <div class="block mat">
+        <div class="block-title">🏋️ Series con Material: Fuerza de Brazos<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>6×50m palas + pull:</strong> descanso 40s. Sensación de "remar con remos", máxima palanca</li>
+          <li><span class="mat-tag mt-palas">palas</span><strong>4×25m palas sin pull:</strong> ahora añadir patada — coordinar brazada fuerte + patada = explosión</li>
+        </ul>
+        <div class="diag" style="max-width:360px; margin:0.8rem auto 0">
+          <svg viewBox="0 0 360 90" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <text x="180" y="13" text-anchor="middle" font-size="9" fill="#f72585" font-family="Outfit,sans-serif" font-weight="700">PULL BUOY — POSICIÓN CORRECTA</text>
+            <!-- Body -->
+            <ellipse cx="180" cy="50" rx="100" ry="12" fill="rgba(247,37,133,0.08)" stroke="rgba(247,37,133,0.3)" stroke-width="1"/>
+            <!-- Pull buoy (figure-8 between thighs) -->
+            <ellipse cx="180" cy="52" rx="14" ry="10" fill="rgba(247,37,133,0.25)" stroke="#f72585" stroke-width="2"/>
+            <line x1="173" y1="52" x2="187" y2="52" stroke="#f72585" stroke-width="1" stroke-dasharray="2,2"/>
+            <text x="180" y="72" text-anchor="middle" font-size="8" fill="#f72585" font-family="Outfit,sans-serif">Pull entre los muslos</text>
+            <!-- Head -->
+            <circle cx="278" cy="50" r="7" fill="#f4a261"/>
+            <!-- Arms -->
+            <line x1="82" y1="50" x2="272" y2="50" stroke="rgba(247,37,133,0.4)" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Legs still -->
+            <line x1="82" y1="50" x2="62" y2="53" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-linecap="round"/>
+            <text x="50" y="73" text-anchor="middle" font-size="8" fill="rgba(255,255,255,0.4)" font-family="Outfit,sans-serif">Sin patada</text>
+          </svg>
+        </div>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ Velocidad Explosiva<span class="block-m">200m</span></div>
+        <ul class="exs">
+          <li><strong>8×25m:</strong> salida desde la pared, sprint máximo, descanso 45s. Cronometrar cada uno</li>
+          <li>Comparar tiempos con el compañero — el que baje más de su tiempo del mes anterior gana</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: REACCIÓN A LA SEÑAL<span class="block-m">100m</span></div>
+        <div class="game-card">
+          <div class="game-title">🔔 SALIDA DE REACCIÓN</div>
+          <div class="game-rules">
+            Los dos en la pared, agarrados. Al oír cualquier sonido (palmada, silbato, voz) salen a sprint 25m. El que llegue primero suma 1 punto. 4 rondas. Bonus: si alguien sale antes de la señal, pierde el punto automáticamente.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">200m</span></div>
+        <ul class="exs"><li>200m suave mixto a elección — recuperación activa</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 1 Jul · 🏃 700m tiempo:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-jl1">🔵 Nadador 1</span>
+          <input class="track-inp" id="jl1-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="jl1-p1-t" type="text" placeholder="700m tiempo">
+          <input class="track-inp" id="jl1-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-jl1">🔴 Nadador 2</span>
+          <input class="track-inp" id="jl1-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="jl1-p2-t" type="text" placeholder="700m tiempo">
+          <input class="track-inp" id="jl1-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('jl1')">💾 Guardar</button>
+          <span class="saved-msg" id="jl1-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 1700 m</div>
+    </div>
+  </div>
+
+  <div class="session jul" id="jl2">
+    <div class="session-top" onclick="toggle('jl2')">
+      <div class="session-num">06</div>
+      <div class="session-info">
+        <h3>IM 200m Completo · Mariposa Real</h3>
+        <div class="s-meta">📅 Miércoles 8 de julio · Aletas · Palas</div>
+      </div>
+      <div class="session-meters">1800m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">300m</span></div>
+        <ul class="exs"><li>300m IM suave (75m cada estilo) — activación completa</li></ul>
+      </div>
+      <div class="block est">
+        <div class="block-title">🌊 Estilos: IM 200m Real + Técnica Mariposa<span class="block-m">500m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>50m mariposa con aletas:</strong> la ola corporal se amplifica — sentir el ritmo. 2×50m</li>
+          <li><strong>IM 200m:</strong> 50m mariposa + 50m espalda + 50m braza + 50m crol. Registrar tiempo. ¡Primer IM real del programa!</li>
+          <li><strong>IM 200m Round 2:</strong> mismo recorrido, intentar mejorar el tiempo</li>
+        </ul>
+        <div class="diag" style="max-width:380px; margin:0.8rem auto 0">
+          <svg viewBox="0 0 380 105" xmlns="http://www.w3.org/2000/svg" width="100%">
+            <text x="190" y="13" text-anchor="middle" font-size="9" fill="#a855f7" font-family="Outfit,sans-serif" font-weight="700">IM — ORDEN DE ESTILOS</text>
+            <!-- 4 style boxes -->
+            <rect x="10" y="22" width="80" height="55" rx="10" fill="rgba(168,85,247,0.12)" stroke="rgba(168,85,247,0.4)" stroke-width="1.5"/>
+            <text x="50" y="42" text-anchor="middle" font-size="16">🦋</text>
+            <text x="50" y="56" text-anchor="middle" font-size="8" fill="#a855f7" font-family="Outfit,sans-serif" font-weight="700">MARIPOSA</text>
+            <text x="50" y="68" text-anchor="middle" font-size="7" fill="rgba(168,85,247,0.7)" font-family="Outfit,sans-serif">50m</text>
+            <path d="M92 50 L100 50" stroke="#a855f7" stroke-width="1.5"/><polygon points="100,47 106,50 100,53" fill="#a855f7"/>
+            <rect x="108" y="22" width="80" height="55" rx="10" fill="rgba(247,37,133,0.1)" stroke="rgba(247,37,133,0.35)" stroke-width="1.5"/>
+            <text x="148" y="42" text-anchor="middle" font-size="16">🏊</text>
+            <text x="148" y="56" text-anchor="middle" font-size="8" fill="#f72585" font-family="Outfit,sans-serif" font-weight="700">ESPALDA</text>
+            <text x="148" y="68" text-anchor="middle" font-size="7" fill="rgba(247,37,133,0.7)" font-family="Outfit,sans-serif">50m</text>
+            <path d="M190 50 L198 50" stroke="#f72585" stroke-width="1.5"/><polygon points="198,47 204,50 198,53" fill="#f72585"/>
+            <rect x="206" y="22" width="80" height="55" rx="10" fill="rgba(46,204,113,0.1)" stroke="rgba(46,204,113,0.35)" stroke-width="1.5"/>
+            <text x="246" y="42" text-anchor="middle" font-size="16">🐸</text>
+            <text x="246" y="56" text-anchor="middle" font-size="8" fill="#2ecc71" font-family="Outfit,sans-serif" font-weight="700">BRAZA</text>
+            <text x="246" y="68" text-anchor="middle" font-size="7" fill="rgba(46,204,113,0.7)" font-family="Outfit,sans-serif">50m</text>
+            <path d="M288 50 L296 50" stroke="#2ecc71" stroke-width="1.5"/><polygon points="296,47 302,50 296,53" fill="#2ecc71"/>
+            <rect x="304" y="22" width="68" height="55" rx="10" fill="rgba(0,180,216,0.1)" stroke="rgba(0,180,216,0.35)" stroke-width="1.5"/>
+            <text x="338" y="42" text-anchor="middle" font-size="16">🔵</text>
+            <text x="338" y="56" text-anchor="middle" font-size="8" fill="#00b4d8" font-family="Outfit,sans-serif" font-weight="700">CROL</text>
+            <text x="338" y="68" text-anchor="middle" font-size="7" fill="rgba(0,180,216,0.7)" font-family="Outfit,sans-serif">50m</text>
+            <text x="190" y="98" text-anchor="middle" font-size="8.5" fill="rgba(255,255,255,0.5)" font-family="Outfit,sans-serif">= 200m Individual Medley</text>
+          </svg>
+        </div>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ Velocidad: Series Cortas Máximas<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>10×25m sprint con aletas:</strong> descanso 30s. Mantener consistencia de tiempo</li>
+          <li><span class="mat-tag mt-palas">palas</span><strong>6×25m sprint con palas:</strong> descanso 45s — potencia máxima de brazada</li>
+        </ul>
+      </div>
+      <div class="block flo">
+        <div class="block-title">🫧 Flotabilidad: Control Avanzado<span class="block-m">200m</span></div>
+        <ul class="exs">
+          <li><strong>Vertical sculling:</strong> manos hacen figura de 8 a los lados para mantenerse vertical. 3×30s</li>
+          <li><strong>Float & sprint:</strong> flotar 10s completamente inmóvil → sprint 25m → flotar 10s. 4 repeticiones</li>
+          <li><span class="mat-tag mt-pull">pull</span><strong>Pull buoy flotación espalda:</strong> con pull entre los muslos, nadar espalda. El pull elimina la preocupación de hundir caderas. 2×50m</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: CACERÍA ACUÁTICA<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">🦈 TIBURÓN Y PRESA</div>
+          <div class="game-rules">
+            Uno sale 10 segundos antes (la presa) y el otro (el tiburón) intenta alcanzarlo o igualarlo en el tiempo antes de llegar a la pared.<br><br>
+            En un largo de 50m. 4 rondas alternando roles. El tiburón solo gana si llega a menos de 2m de la presa.<br><br>
+            <strong>Variante:</strong> la presa puede elegir el estilo (incluso braza), el tiburón siempre en crol.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">200m</span></div>
+        <ul class="exs"><li>200m IM suavísimo — 50m de cada estilo a placer</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 8 Jul · 🏊 IM 200m tiempo:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-jl2">🔵 Nadador 1</span>
+          <input class="track-inp" id="jl2-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="jl2-p1-t" type="text" placeholder="IM 200m tiempo">
+          <input class="track-inp" id="jl2-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-jl2">🔴 Nadador 2</span>
+          <input class="track-inp" id="jl2-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="jl2-p2-t" type="text" placeholder="IM 200m tiempo">
+          <input class="track-inp" id="jl2-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('jl2')">💾 Guardar</button>
+          <span class="saved-msg" id="jl2-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 1800 m</div>
+    </div>
+  </div>
+
+  <div class="session jul" id="jl3">
+    <div class="session-top" onclick="toggle('jl3')">
+      <div class="session-num">07</div>
+      <div class="session-info">
+        <h3>Resistencia de Fuerza · Material Completo</h3>
+        <div class="s-meta">📅 Miércoles 15 de julio · Palas + Pull + Aletas</div>
+      </div>
+      <div class="session-meters">1900m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">400m</span></div>
+        <ul class="exs"><li>400m libre a ritmo suave — el cuerpo decide qué estilo en cada largo</li></ul>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Fondo: 900m con Variaciones<span class="block-m">900m</span></div>
+        <ul class="exs">
+          <li><strong>3×300m:</strong> Primera → crol continuo al 65%. Segunda → 150m espalda + 150m braza. Tercera → crol al 75% forzando el ritmo final</li>
+          <li>Descanso: 90s entre cada 300m — hidratarse</li>
+          <li>Registrar tiempo de cada 300m para ver progresión dentro de la sesión</li>
+        </ul>
+      </div>
+      <div class="block mat">
+        <div class="block-title">🏋️ Circuito de Material<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>4×50m palas+pull:</strong> 20s descanso</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>4×25m sprint aletas:</strong> 30s descanso</li>
+          <li><span class="mat-tag mt-tabla">tabla</span><strong>4×25m patada espalda tabla:</strong> 20s descanso</li>
+          <li><span class="mat-tag mt-palas">palas</span><strong>4×25m palas sin pull:</strong> coordinación total</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: APNEA CHALLENGE<span class="block-m">100m</span></div>
+        <div class="game-card">
+          <div class="game-title">🤿 QUIÉN LLEGA MÁS LEJOS BAJO EL AGUA</div>
+          <div class="game-rules">
+            Desde la pared, impulso y nadar sin respirar lo más lejos posible. Se mide a qué distancia (en azulejos o metros) sale cada uno a respirar.<br><br>
+            3 intentos cada uno. Mejor de 3. El ganador elige el estilo de la siguiente serie.
+            <br><br><strong>⚠️ Seguridad:</strong> siempre con el compañero mirando. Nunca en solitario.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m — solo espalda, respiración muy profunda y lenta</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 15 Jul</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-jl3">🔵 Nadador 1</span>
+          <input class="track-inp" id="jl3-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="jl3-p1-t" type="text" placeholder="300m tiempo">
+          <input class="track-inp" id="jl3-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-jl3">🔴 Nadador 2</span>
+          <input class="track-inp" id="jl3-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="jl3-p2-t" type="text" placeholder="300m tiempo">
+          <input class="track-inp" id="jl3-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('jl3')">💾 Guardar</button>
+          <span class="saved-msg" id="jl3-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 1900 m</div>
+    </div>
+  </div>
+
+  <div class="session jul" id="jl4">
+    <div class="session-top" onclick="toggle('jl4')">
+      <div class="session-num">08</div>
+      <div class="session-info">
+        <h3>Cierre de Julio · Test de 1000m</h3>
+        <div class="s-meta">📅 Miércoles 22 de julio · Todo el material · Test oficial</div>
+      </div>
+      <div class="session-meters">2000m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">300m</span></div>
+        <ul class="exs"><li>300m mixto suave — activación para el test</li></ul>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 TEST OFICIAL: 1000m Continuos 🏆<span class="block-m">1000m</span></div>
+        <ul class="exs">
+          <li><strong>1000m sin parar — cronometrado:</strong> a ritmo constante y sostenible. Crol predominante, puedes cambiar estilo en algún largo para recuperarte</li>
+          <li>Este tiempo queda registrado como marca oficial de julio</li>
+          <li>Meta orientativa: completarlo en menos de 20 minutos</li>
+        </ul>
+        <div class="tip"><span class="tip-i">⏱️</span><div><strong>Estrategia de 1000m:</strong> Los primeros 200m más lentos de lo que crees necesario. Los 600m centrales a ritmo constante. Los últimos 200m puedes ir aumentando hasta el máximo.</div></div>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ Post-Test: Series de Recuperación Activa<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>4×50m aletas suave:</strong> después del test, las aletas ayudan a recuperar las piernas con menos esfuerzo</li>
+          <li><strong>4×50m crol ligero:</strong> enfriamiento activo</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego Final de Julio<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">🏆 DUELO POST-1000m · ¿Quién se recupera más rápido?</div>
+          <div class="game-rules">
+            Después del test de 1000m, esperar exactamente 5 minutos. Luego hacer un sprint de 50m. El que tenga menor caída de rendimiento respecto a su sprint máximo anterior gana. Es un test de recuperación cardiovascular, no solo de velocidad.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m espalda — respiración profunda, no hablar de tiempos todavía</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 22 Jul · 🏆 TEST 1000m</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-jl4">🔵 Nadador 1</span>
+          <input class="track-inp" id="jl4-p1-m" type="text" placeholder="metros totales">
+          <input class="track-inp" id="jl4-p1-t" type="text" placeholder="1000m tiempo ⭐">
+          <input class="track-inp" id="jl4-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-jl4">🔴 Nadador 2</span>
+          <input class="track-inp" id="jl4-p2-m" type="text" placeholder="metros totales">
+          <input class="track-inp" id="jl4-p2-t" type="text" placeholder="1000m tiempo ⭐">
+          <input class="track-inp" id="jl4-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('jl4')">💾 Guardar</button>
+          <span class="saved-msg" id="jl4-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2000 m</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ AGOSTO ═══════════════ -->
+
+<section class="month-section" id="agosto">
+  <div class="month-header ago" style="position:relative">
+    <div>
+      <div class="month-title">AGOSTO</div>
+      <div class="month-meta">📅 4 Miércoles · 5, 12, 19, 26 de Agosto 2026</div>
+      <div class="month-focus-pills" style="margin-top:0.4rem">
+        <span class="badge yellow" style="font-size:0.65rem">Resistencia &gt;1000m</span>
+        <span class="badge yellow" style="font-size:0.65rem">Mariposa dominio</span>
+        <span class="badge yellow" style="font-size:0.65rem">Cabeza a cabeza</span>
+        <span class="badge yellow" style="font-size:0.65rem">Series mixtas intensas</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="session ago" id="a1">
+    <div class="session-top" onclick="toggle('a1')">
+      <div class="session-num">09</div>
+      <div class="session-info">
+        <h3>Umbral Anaeróbico · Fuerza en Agua</h3>
+        <div class="s-meta">📅 Miércoles 5 de agosto · Palas + Aletas + Pull</div>
+      </div>
+      <div class="session-meters">2100m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento Dinámico<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li>400m IM completo (100m cada estilo) — primer calentamiento a distancia real</li>
+        </ul>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ Series de Umbral Anaeróbico<span class="block-m">600m</span></div>
+        <ul class="exs">
+          <li><strong>6×100m al 85–90%:</strong> descanso 1:30 entre cada uno. Cronometrar todos — deben ser tiempos consistentes (±3s entre el primero y el último)</li>
+          <li>Si los tiempos se degradan mucho, reducir a 5×100m</li>
+        </ul>
+        <div class="tip"><span class="tip-i">💪</span><div><strong>Umbral anaeróbico:</strong> Deberías sentir que no podrías hablar con facilidad. No es sprint total, pero es claramente incómodo. Ese es el rango que desarrolla la resistencia de verdad.</div></div>
+      </div>
+      <div class="block mat">
+        <div class="block-title">🏋️ Potencia Total con Material<span class="block-m">700m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>4×75m palas+pull:</strong> 45s descanso — fondo de brazada</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>4×50m aletas mariposa:</strong> mariposa completa con aletas, mucho más accesible. 1min descanso</li>
+          <li><span class="mat-tag mt-tabla">tabla</span><strong>4×25m tabla sprint:</strong> potencia máxima de piernas</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: CABEZA A CABEZA 200m<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">⚔️ BATALLA DE 200 METROS</div>
+          <div class="game-rules">
+            El gran duelo del mes: 200m crol salida simultánea. Sin handicap, sin ventajas. El tiempo real de cada uno queda registrado.<br><br>
+            2 intentos. Mejor tiempo de los dos = marca de agosto de cada uno.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">200m</span></div>
+        <ul class="exs"><li>200m espalda muy suave — brazos cansados, dejar que floten</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 5 Ago · ⚡ 6×100m tiempos:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-a1">🔵 Nadador 1</span>
+          <input class="track-inp" id="a1-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a1-p1-t" type="text" placeholder="mejor 100m">
+          <input class="track-inp" id="a1-p1-n" type="text" placeholder="200m tiempo">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-a1">🔴 Nadador 2</span>
+          <input class="track-inp" id="a1-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a1-p2-t" type="text" placeholder="mejor 100m">
+          <input class="track-inp" id="a1-p2-n" type="text" placeholder="200m tiempo">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('a1')">💾 Guardar</button>
+          <span class="saved-msg" id="a1-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2100 m</div>
+    </div>
+  </div>
+
+  <div class="session ago" id="a2">
+    <div class="session-top" onclick="toggle('a2')">
+      <div class="session-num">10</div>
+      <div class="session-info">
+        <h3>Mariposa Dominio · Técnica Completa</h3>
+        <div class="s-meta">📅 Miércoles 12 de agosto · Aletas · Palas</div>
+      </div>
+      <div class="session-meters">2200m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">400m</span></div>
+        <ul class="exs"><li>400m crol continuo al 60% — pura aeróbica base</li></ul>
+      </div>
+      <div class="block tec">
+        <div class="block-title">🔬 Técnica: Mariposa Sin Aletas · Dominio<span class="block-m">500m</span></div>
+        <ul class="exs">
+          <li><strong>Drill "Mariposa asimétrica":</strong> un brazo de mariposa + crol con el otro. Raro pero mejora la onda corporal. 4×25m</li>
+          <li><strong>Mariposa por tercios:</strong> 1er tercio largo solo piernas, 2o solo brazos (tabla), 3o completo. 4×75m</li>
+          <li><strong>100m mariposa continuo:</strong> 2 intentos cronometrados. El objetivo no es velocidad sino técnica sin romperse</li>
+        </ul>
+        <div class="diags-2">
+          <div class="diag">
+            <svg viewBox="0 0 200 95" xmlns="http://www.w3.org/2000/svg" width="100%">
+              <text x="100" y="12" text-anchor="middle" font-size="8.5" fill="#a855f7" font-family="Outfit,sans-serif" font-weight="700">ONDA MARIPOSA — CUERPO</text>
+              <!-- Wave body -->
+              <path d="M15 55 Q40 30 65 55 Q90 80 115 55 Q140 30 165 55 Q185 70 195 60" stroke="#a855f7" stroke-width="2.5" fill="none"/>
+              <!-- Head -->
+              <circle cx="195" cy="57" r="7" fill="#f4a261"/>
+              <!-- Knee arrows (wave) -->
+              <path d="M62 55 Q62 68 58 75" stroke="#ffd60a" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+              <path d="M115 55 Q115 42 111 35" stroke="#ffd60a" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+              <text x="100" y="88" text-anchor="middle" font-size="8" fill="#a855f7" font-family="Outfit,sans-serif">La ola va de pecho a pies</text>
+            </svg>
+          </div>
+          <div class="diag">
+            <svg viewBox="0 0 200 95" xmlns="http://www.w3.org/2000/svg" width="100%">
+              <text x="100" y="12" text-anchor="middle" font-size="8.5" fill="#a855f7" font-family="Outfit,sans-serif" font-weight="700">BRAZADA MARIPOSA — ENTRADA</text>
+              <!-- Water -->
+              <line x1="10" y1="50" x2="190" y2="50" stroke="#00b4d8" stroke-width="0.8" stroke-dasharray="4,3" opacity="0.4"/>
+              <!-- Head -->
+              <circle cx="105" cy="50" r="7" fill="#f4a261"/>
+              <!-- Both arms entry (wide) -->
+              <path d="M50 30 L75 45 L90 50" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <path d="M160 30 L135 45 L120 50" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <!-- Entry points -->
+              <circle cx="75" cy="45" r="4" fill="rgba(168,85,247,0.5)"/>
+              <circle cx="135" cy="45" r="4" fill="rgba(168,85,247,0.5)"/>
+              <text x="58" y="25" font-size="7.5" fill="#a855f7" font-family="Outfit,sans-serif">Ancho hombros</text>
+              <text x="100" y="85" text-anchor="middle" font-size="8" fill="#a855f7" font-family="Outfit,sans-serif">Entrada a la anchura de hombros</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Fondo Mixto Intenso<span class="block-m">800m</span></div>
+        <ul class="exs">
+          <li><strong>800m mixto con estructura:</strong> 200m crol al 70% → 100m espalda al 75% → 100m braza al 70% → 100m mariposa al 65% → 300m crol al 75%</li>
+          <li>Descanso solo entre bloques de estilo si es necesario (máx 15s)</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: POLO ACUÁTICO ADAPTADO<span class="block-m">300m</span></div>
+        <div class="game-card">
+          <div class="game-title">🤽 POLO SIMPLIFICADO (Sin pelota)</div>
+          <div class="game-rules">
+            En zona de 1m de profundidad. Un carril. Uno defiende, otro ataca.<br><br>
+            El atacante intenta tocar la pared del fondo sin que el defensor lo bloquee. Se juegan en 2 minutos alternando roles. 3 sets.<br><br>
+            Trabaja: flotabilidad vertical, cambios de dirección, trabajo de piernas en posición vertical.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">200m</span></div>
+        <ul class="exs"><li>200m espalda — brazos en cruz, patada mínima</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 12 Ago · 🦋 Mariposa 100m:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-a2">🔵 Nadador 1</span>
+          <input class="track-inp" id="a2-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a2-p1-t" type="text" placeholder="mariposa 100m">
+          <input class="track-inp" id="a2-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-a2">🔴 Nadador 2</span>
+          <input class="track-inp" id="a2-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a2-p2-t" type="text" placeholder="mariposa 100m">
+          <input class="track-inp" id="a2-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('a2')">💾 Guardar</button>
+          <span class="saved-msg" id="a2-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2200 m</div>
+    </div>
+  </div>
+
+  <div class="session ago" id="a3">
+    <div class="session-top" onclick="toggle('a3')">
+      <div class="session-num">11</div>
+      <div class="session-info">
+        <h3>Series Largas · Resistencia Máxima</h3>
+        <div class="s-meta">📅 Miércoles 19 de agosto · Pull + Palas + Aletas</div>
+      </div>
+      <div class="session-meters">2300m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">400m</span></div>
+        <ul class="exs"><li>400m IM (100 por estilo) al 55% — activación suave antes de esfuerzo grande</li></ul>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 El Gran Bloque de Fondo<span class="block-m">1000m</span></div>
+        <ul class="exs">
+          <li><strong>2×500m cronometrados:</strong> 3 min descanso entre ellos. Intentar que el segundo 500m sea más rápido que el primero (resistencia negativa)</li>
+          <li>500m = 200m crol + 100m espalda + 100m braza + 100m crol</li>
+        </ul>
+      </div>
+      <div class="block mat">
+        <div class="block-title">🏋️ Circuito Material Avanzado<span class="block-m">600m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><strong>6×50m palas solo:</strong> sin pull — brazada con palas y patada simultánea. 30s descanso</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><span class="mat-tag mt-pull">pull</span><strong>4×50m aletas + pull:</strong> mariposa con aletas y pull — solo ola del cuerpo y brazos. 45s descanso</li>
+          <li><span class="mat-tag mt-tabla">tabla</span><strong>4×25m tabla sprint:</strong> potencia final de piernas</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: ÚLTIMO EN PIE<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">🌊 FLOATABILIDAD CHALLENGE</div>
+          <div class="game-rules">
+            En agua profunda, ambos hacen flotación vertical solo con patada de agua (sin manos). El último en bajar la cabeza debajo del agua gana.<br><br>
+            3 rondas. Entre rondas: sprint de 25m como recuperación.<br><br>
+            <strong>Bonus round:</strong> flotación vertical con brazos en alto fuera del agua.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m — el cuerpo elige, no hay instrucciones</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 19 Ago · 🏃 2×500m tiempos:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-a3">🔵 Nadador 1</span>
+          <input class="track-inp" id="a3-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a3-p1-t" type="text" placeholder="500m mejor tiempo">
+          <input class="track-inp" id="a3-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-a3">🔴 Nadador 2</span>
+          <input class="track-inp" id="a3-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a3-p2-t" type="text" placeholder="500m mejor tiempo">
+          <input class="track-inp" id="a3-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('a3')">💾 Guardar</button>
+          <span class="saved-msg" id="a3-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2300 m</div>
+    </div>
+  </div>
+
+  <div class="session ago" id="a4">
+    <div class="session-top" onclick="toggle('a4')">
+      <div class="session-num">12</div>
+      <div class="session-info">
+        <h3>Cierre de Agosto · IM 400m Completo</h3>
+        <div class="s-meta">📅 Miércoles 26 de agosto · Todo el material</div>
+      </div>
+      <div class="session-meters">2400m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento Completo<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li>400m: 100m crol al 60% + 100m espalda + 100m braza + 100m mariposa suave</li>
+        </ul>
+      </div>
+      <div class="block est">
+        <div class="block-title">🌊 HITO: IM 400m Completo 🏆<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li><strong>IM 400m:</strong> 100m mariposa → 100m espalda → 100m braza → 100m crol. Cronometrado</li>
+          <li>Este es el hito de agosto. Puede hacerse con breve pausa entre estilos si es necesario</li>
+          <li>Repetir si hay energía — el segundo intento suele ser mejor (ya sabes las sensaciones)</li>
+        </ul>
+        <div class="tip"><span class="tip-i">🏆</span><div><strong>IM 400m para atletas sanos:</strong> Meta orientativa primer intento: bajo 8 minutos. Si es más, perfecto igual — lo importante es completarlo. En septiembre lo mejorarás.</div></div>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Fondo de Consolidación<span class="block-m">800m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>4×100m palas+pull:</strong> 1min descanso — fondo de brazada pura</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>4×100m aletas:</strong> 45s descanso — fondo de piernas</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 GRAN JUEGO DE AGOSTO: RELAY ESTILOS<span class="block-m">600m</span></div>
+        <div class="game-card">
+          <div class="game-title">🔁 RELAY DE ESTILOS × 6 RONDAS</div>
+          <div class="game-rules">
+            Cada uno nada un estilo por largo de 50m alternando. El primero en completar los 6 estilos (incluyendo repetidos) gana la sesión de agosto.<br><br>
+            Orden aleatorio decidido antes de empezar. No se puede repetir estilo hasta haber hecho los 4. Esto obliga a dominar los 4.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">200m</span></div>
+        <ul class="exs"><li>200m muy suave — celebrar el IM 400m completado</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 26 Ago · 🏆 IM 400m:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-a4">🔵 Nadador 1</span>
+          <input class="track-inp" id="a4-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a4-p1-t" type="text" placeholder="IM 400m tiempo ⭐">
+          <input class="track-inp" id="a4-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-a4">🔴 Nadador 2</span>
+          <input class="track-inp" id="a4-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="a4-p2-t" type="text" placeholder="IM 400m tiempo ⭐">
+          <input class="track-inp" id="a4-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('a4')">💾 Guardar</button>
+          <span class="saved-msg" id="a4-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2400 m</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ SEPTIEMBRE ═══════════════ -->
+
+<section class="month-section" id="septiembre">
+  <div class="month-header sep" style="position:relative">
+    <div>
+      <div class="month-title">SEPTIEMBRE</div>
+      <div class="month-meta">📅 4 Miércoles · 2, 9, 16, 23 de Sep 2026</div>
+      <div class="month-focus-pills" style="margin-top:0.4rem">
+        <span class="badge purple" style="font-size:0.65rem">Consolidación total</span>
+        <span class="badge purple" style="font-size:0.65rem">Test final de marcas</span>
+        <span class="badge purple" style="font-size:0.65rem">Superación personal</span>
+        <span class="badge purple" style="font-size:0.65rem">Competición final</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="session sep" id="s1">
+    <div class="session-top" onclick="toggle('s1')">
+      <div class="session-num">13</div>
+      <div class="session-info">
+        <h3>Vuelta a la Intensidad · Técnica Fina</h3>
+        <div class="s-meta">📅 Miércoles 2 de septiembre · Todo el material</div>
+      </div>
+      <div class="session-meters">2200m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento<span class="block-m">400m</span></div>
+        <ul class="exs"><li>400m IM al 60% — activación completa después del verano</li></ul>
+      </div>
+      <div class="block tec">
+        <div class="block-title">🔬 Técnica Fina: Pulido de Todos los Estilos<span class="block-m">600m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><strong>4×50m palas crol:</strong> foco en que ambos brazos hagan exactamente el mismo recorrido</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>4×50m aletas espalda:</strong> brazos en flecha, solo rotar el cuerpo al entrar cada brazo</li>
+          <li><strong>4×50m braza con deslizamiento exagerado:</strong> 2 segundos de pausa hidrodinámica entre cada ciclo</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>2×50m mariposa con aletas:</strong> técnica perfecta a ritmo suave</li>
+        </ul>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ Series de Velocidad Selectiva<span class="block-m">600m</span></div>
+        <ul class="exs">
+          <li><strong>6×100m por estilos:</strong> 2×100m crol, 2×100m espalda, 1×100m braza, 1×100m mariposa. Descanso 1:30. Registrar cada tiempo</li>
+        </ul>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Fondo de Mantenimiento<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-pull">pull</span><span class="mat-tag mt-palas">palas</span><strong>400m continuo palas+pull:</strong> solo brazos, ritmo constante al 70%</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: ESTILO FAVORITO vs ESTILO FAVORITO<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">🎲 CADA UNO ELIGE SU ESTILO</div>
+          <div class="game-rules">
+            Cada uno elige el estilo en el que se siente más fuerte. Nadan 4×50m en sus respectivos estilos al mismo tiempo. El que mantenga mejor consistencia de tiempo (menor diferencia entre primer y último largo) gana.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">200m</span></div>
+        <ul class="exs"><li>200m libre — el cuerpo manda</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 2 Sep</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-s1">🔵 Nadador 1</span>
+          <input class="track-inp" id="s1-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s1-p1-t" type="text" placeholder="mejor 100m">
+          <input class="track-inp" id="s1-p1-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-s1">🔴 Nadador 2</span>
+          <input class="track-inp" id="s1-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s1-p2-t" type="text" placeholder="mejor 100m">
+          <input class="track-inp" id="s1-p2-n" type="text" placeholder="nota">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('s1')">💾 Guardar</button>
+          <span class="saved-msg" id="s1-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2200 m</div>
+    </div>
+  </div>
+
+  <div class="session sep" id="s2">
+    <div class="session-top" onclick="toggle('s2')">
+      <div class="session-num">14</div>
+      <div class="session-info">
+        <h3>Test de Marcas Intermedias · Mejora Confirmada</h3>
+        <div class="s-meta">📅 Miércoles 9 de septiembre · Tests cronometrados</div>
+      </div>
+      <div class="session-meters">2300m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento Pre-Test<span class="block-m">500m</span></div>
+        <ul class="exs">
+          <li>300m crol suave al 55% + 200m drills activación (torpedo, catch-up, patada)</li>
+        </ul>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ TESTS DE MARCA — TODOS CRONOMETRADOS 🏆<span class="block-m">700m</span></div>
+        <ul class="exs">
+          <li><strong>TEST 1 · 50m crol:</strong> 3 intentos, mejor tiempo. Comparar con marca de junio</li>
+          <li><strong>TEST 2 · 100m crol:</strong> 2 intentos, mejor tiempo</li>
+          <li><strong>TEST 3 · 100m estilo favorito:</strong> libre elección de estilo</li>
+          <li><strong>TEST 4 · IM 200m:</strong> comparar con julio</li>
+        </ul>
+        <div class="tip"><span class="tip-i">📊</span><div><strong>Cómo medir progreso:</strong> Si mejoraste 3-5s en 100m desde junio, es un resultado excelente para entrenamiento complementario sin ser nadador de competición.</div></div>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Fondo Post-Test<span class="block-m">800m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>4×100m palas+pull:</strong> 90s descanso — fondo de calidad</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>4×100m aletas:</strong> 60s descanso — resistencia piernas</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: PUZLE DE ESTILOS<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">🎯 RETOS CRUZADOS</div>
+          <div class="game-rules">
+            Cada uno propone 4 retos al otro (ej: "50m braza sin respirar en primer largo", "25m mariposa sin aletas", "flip turn en todos los largos"). El que complete más retos del rival gana. Creatividad permitida.
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m — reflexionar sobre los tests de hoy</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 9 Sep · 📊 Tests de marca:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-s2">🔵 Nadador 1</span>
+          <input class="track-inp" id="s2-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s2-p1-t" type="text" placeholder="50m tiempo ⭐">
+          <input class="track-inp" id="s2-p1-n" type="text" placeholder="100m tiempo ⭐">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-s2">🔴 Nadador 2</span>
+          <input class="track-inp" id="s2-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s2-p2-t" type="text" placeholder="50m tiempo ⭐">
+          <input class="track-inp" id="s2-p2-n" type="text" placeholder="100m tiempo ⭐">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('s2')">💾 Guardar</button>
+          <span class="saved-msg" id="s2-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2300 m</div>
+    </div>
+  </div>
+
+  <div class="session sep" id="s3">
+    <div class="session-top" onclick="toggle('s3')">
+      <div class="session-num">15</div>
+      <div class="session-info">
+        <h3>Sesión Épica · Todo lo Aprendido</h3>
+        <div class="s-meta">📅 Miércoles 16 de septiembre · Máxima integración</div>
+      </div>
+      <div class="session-meters">2400m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento de Gala<span class="block-m">400m</span></div>
+        <ul class="exs"><li>400m IM al 65% — todos los estilos, todos los drills en la cabeza</li></ul>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 Gran Fondo: 1200m Continuos<span class="block-m">1200m</span></div>
+        <ul class="exs">
+          <li><strong>1200m sin parar:</strong> 400m crol al 65% → 200m espalda → 200m braza → 100m mariposa → 300m crol al 72% (final fuerte)</li>
+          <li>Solo pausa permitida en el cambio de mariposa a crol final (máx 15s)</li>
+          <li>Cronometrar el total — este es el máximo fondo del programa</li>
+        </ul>
+      </div>
+      <div class="block mat">
+        <div class="block-title">🏋️ Circuito Final de Material<span class="block-m">500m</span></div>
+        <ul class="exs">
+          <li><span class="mat-tag mt-palas">palas</span><span class="mat-tag mt-pull">pull</span><strong>5×50m palas+pull:</strong> 30s descanso</li>
+          <li><span class="mat-tag mt-aletas">aletas</span><strong>5×50m aletas mariposa:</strong> el mejor mariposa del programa. 45s descanso</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 Juego: MEDLEY RELAY<span class="block-m">200m</span></div>
+        <div class="game-card">
+          <div class="game-title">🏊 RELAY MEDLEY 4×50m SIMULTÁNEO</div>
+          <div class="game-rules">
+            Ambos nadan el mismo relay (4×50m IM) al mismo tiempo pero en carriles paralelos. Se mide el tiempo total. El que termine antes o tenga mejor tiempo gana.<br><br>
+            El resultado se compara con el IM 200m de julio — ¿cuánto mejoró cada uno?
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m — la penúltima sesión del verano. Saborearla</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 Registro — 16 Sep · 🏃 1200m tiempo:</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-s3">🔵 Nadador 1</span>
+          <input class="track-inp" id="s3-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s3-p1-t" type="text" placeholder="1200m tiempo ⭐">
+          <input class="track-inp" id="s3-p1-n" type="text" placeholder="IM 200m tiempo">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-s3">🔴 Nadador 2</span>
+          <input class="track-inp" id="s3-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s3-p2-t" type="text" placeholder="1200m tiempo ⭐">
+          <input class="track-inp" id="s3-p2-n" type="text" placeholder="IM 200m tiempo">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('s3')">💾 Guardar</button>
+          <span class="saved-msg" id="s3-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2400 m</div>
+    </div>
+  </div>
+
+  <!-- SESIÓN FINAL -->
+
+  <div class="session sep" id="s4">
+    <div class="session-top" onclick="toggle('s4')">
+      <div class="session-num">16</div>
+      <div class="session-info">
+        <h3>🏆 GRAN FINAL · Test Definitivo de Verano</h3>
+        <div class="s-meta">📅 Miércoles 23 de septiembre · CAMPEONATO PERSONAL</div>
+      </div>
+      <div class="session-meters">2400m</div>
+    </div>
+    <div class="session-body">
+      <div class="block cal">
+        <div class="block-title">🌅 Calentamiento de Competición<span class="block-m">400m</span></div>
+        <ul class="exs">
+          <li>300m suave mixto + 4×25m progresivos (50%→60%→75%→85%) — activación de competición real</li>
+        </ul>
+      </div>
+      <div class="block vel">
+        <div class="block-title">⚡ TESTS FINALES DE VERANO 🏆🏆🏆<span class="block-m">600m</span></div>
+        <ul class="exs">
+          <li><strong>🥇 TEST FINAL 50m:</strong> 2 intentos. Mejor tiempo del verano. Comparar con sesión 4 de junio</li>
+          <li><strong>🥇 TEST FINAL 100m:</strong> 2 intentos. Marca definitiva de septiembre</li>
+          <li><strong>🥇 IM 200m final:</strong> el mejor tiempo del programa</li>
+        </ul>
+        <div class="tip"><span class="tip-i">🎯</span><div><strong>Meta del verano cumplida si:</strong> 50m crol mejorado en 2-4s, resistencia de más de 1000m sin parar, y dominio de los 4 estilos en continuidad.</div></div>
+      </div>
+      <div class="block fon">
+        <div class="block-title">🏃 FONDO FINAL: 1000m Continuos Cronometrados<span class="block-m">1000m</span></div>
+        <ul class="exs">
+          <li><strong>1000m cronometrado:</strong> comparar con el test de julio. ¿Cuántos minutos/segundos bajaste?</li>
+          <li>Meta: mejorar el tiempo de julio en al menos 30–60 segundos</li>
+        </ul>
+      </div>
+      <div class="block jue">
+        <div class="block-title">🎮 DUELO FINAL DEL VERANO<span class="block-m">300m</span></div>
+        <div class="game-card">
+          <div class="game-title">👑 EL MEJOR NADADOR DEL VERANO</div>
+          <div class="game-rules">
+            El juego definitivo. 3 pruebas, 1 punto por prueba:<br><br>
+            1. <strong>Sprint 50m crol</strong> — quien llegue primero<br>
+            2. <strong>50m braza cabeza a cabeza</strong> — quien llegue primero<br>
+            3. <strong>Flotabilidad vertical:</strong> quien aguante más tiempo con brazos fuera del agua<br><br>
+            El ganador del verano es el que sume más puntos a lo largo del plan (el tracker lo calcula al final). ¡Que gane el mejor!
+          </div>
+        </div>
+      </div>
+      <div class="block enf">
+        <div class="block-title">🌿 Enfriamiento Final del Verano<span class="block-m">100m</span></div>
+        <ul class="exs"><li>4×25m — un estilo por largo, lento, mirando el techo, pensando en todo lo logrado</li></ul>
+      </div>
+      <div class="tracker">
+        <h5>📝 REGISTRO FINAL — 23 Sep 🏆</h5>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p1-s4">🔵 Nadador 1</span>
+          <input class="track-inp" id="s4-p1-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s4-p1-t" type="text" placeholder="100m tiempo ⭐">
+          <input class="track-inp" id="s4-p1-n" type="text" placeholder="1000m tiempo ⭐">
+        </div>
+        <div class="tracker-row">
+          <span class="tracker-label" id="lbl-p2-s4">🔴 Nadador 2</span>
+          <input class="track-inp" id="s4-p2-m" type="text" placeholder="metros">
+          <input class="track-inp" id="s4-p2-t" type="text" placeholder="100m tiempo ⭐">
+          <input class="track-inp" id="s4-p2-n" type="text" placeholder="1000m tiempo ⭐">
+        </div>
+        <div class="tracker-row">
+          <button class="save-btn" onclick="saveSession('s4')">💾 Guardar</button>
+          <span class="saved-msg" id="s4-saved">✓ Guardado</span>
+        </div>
+      </div>
+      <div class="total-row"><span>Total sesión</span> 2400 m</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ MARCAS / LEADERBOARD ═══════════════ -->
+
+<section class="lb-section" id="marcas">
+  <div class="lb-card">
+    <h3>🏆 Tabla de Marcas del Verano</h3>
+    <p style="font-size:0.8rem; color:var(--text2); margin-bottom:1.5rem">Se actualiza automáticamente al guardar cada sesión. Guarda tus datos en las sesiones para verlos aquí.</p>
+    <div style="overflow-x:auto">
+      <table id="lb-table">
+        <thead>
+          <tr>
+            <th>Sesión</th>
+            <th>Fecha</th>
+            <th id="th-p1">🔵 Nadador 1</th>
+            <th id="th-p2">🔴 Nadador 2</th>
+            <th>Nota P1</th>
+            <th>Nota P2</th>
+          </tr>
+        </thead>
+        <tbody id="lb-body">
+          <tr><td colspan="6" style="color:var(--text2); font-size:0.8rem; text-align:center; padding:1.5rem">Guarda sesiones para ver las marcas aquí</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>🌊 PLAN NATACIÓN VERANO 2026 · 16 SESIONES · JUNIO → SEPTIEMBRE</p>
+  <p style="margin-top:0.3rem">Para dos atletas de 23 años · Complemento de fuerza y resistencia acuática</p>
+  <p style="margin-top:0.5rem; opacity:0.5">Todos los datos se guardan localmente en este navegador</p>
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, setDoc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAdjBXaEQag_SOvbtW8r-q7V-UQoS836j8",
+  authDomain: "natacion-verano.firebaseapp.com",
+  projectId: "natacion-verano",
+  storageBucket: "natacion-verano.firebasestorage.app",
+  messagingSenderId: "800444154916",
+  appId: "1:800444154916:web:1801f81a981a5d43e4c4b1"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+// SESSION TOGGLE
+window.toggle = function(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// PLAYER NAMES
+window.updateNames = function() {
+  const n1 = document.getElementById('p1name').value || 'Nadador 1';
+  const n2 = document.getElementById('p2name').value || 'Nadador 2';
+  document.querySelectorAll('[id^="lbl-p1-"]').forEach(el => { el.textContent = '🔵 ' + n1; });
+  document.querySelectorAll('[id^="lbl-p2-"]').forEach(el => { el.textContent = '🔴 ' + n2; });
+  document.getElementById('th-p1').textContent = '🔵 ' + n1 + ' (tiempo)';
+  document.getElementById('th-p2').textContent = '🔴 ' + n2 + ' (tiempo)';
+}
+
+const SESSION_MAP = {
+  j1: { label: 'S01 Jun 1', date: '3 Jun' },
+  j2: { label: 'S02 Jun 2', date: '10 Jun' },
+  j3: { label: 'S03 Jun 3', date: '17 Jun' },
+  j4: { label: 'S04 Jun 4', date: '24 Jun' },
+  jl1: { label: 'S05 Jul 1', date: '1 Jul' },
+  jl2: { label: 'S06 Jul 2', date: '8 Jul' },
+  jl3: { label: 'S07 Jul 3', date: '15 Jul' },
+  jl4: { label: 'S08 Jul 4', date: '22 Jul' },
+  a1: { label: 'S09 Ago 1', date: '5 Ago' },
+  a2: { label: 'S10 Ago 2', date: '12 Ago' },
+  a3: { label: 'S11 Ago 3', date: '19 Ago' },
+  a4: { label: 'S12 Ago 4', date: '26 Ago' },
+  s1: { label: 'S13 Sep 1', date: '2 Sep' },
+  s2: { label: 'S14 Sep 2', date: '9 Sep' },
+  s3: { label: 'S15 Sep 3', date: '16 Sep' },
+  s4: { label: 'S16 Sep 4', date: '23 Sep' }
+};
+
+window.saveSession = async function(id) {
+  const data = {
+    p1m: document.getElementById(id+'-p1-m').value,
+    p1t: document.getElementById(id+'-p1-t').value,
+    p1n: document.getElementById(id+'-p1-n').value,
+    p2m: document.getElementById(id+'-p2-m').value,
+    p2t: document.getElementById(id+'-p2-t').value,
+    p2n: document.getElementById(id+'-p2-n').value,
+    p1name: document.getElementById('p1name').value || 'Nadador 1',
+    p2name: document.getElementById('p2name').value || 'Nadador 2',
+  };
+  try {
+    await setDoc(doc(db, 'sessions', id), data);
+    // Also save names globally
+    await setDoc(doc(db, 'config', 'players'), {
+      p1name: data.p1name,
+      p2name: data.p2name
+    });
+  } catch(e) { console.error('Firebase save error:', e); }
+  // Also save to localStorage as backup
+  try { localStorage.setItem('swim_' + id, JSON.stringify(data)); } catch(e){}
+  const msg = document.getElementById(id+'-saved');
+  msg.classList.add('show');
+  setTimeout(() => msg.classList.remove('show'), 2000);
+  rebuildLeaderboard();
+}
+
+async function loadAll() {
+  try {
+    // Load player names
+    const configDoc = await getDoc(doc(db, 'config', 'players'));
+    if (configDoc.exists()) {
+      const cfg = configDoc.data();
+      if (cfg.p1name) document.getElementById('p1name').value = cfg.p1name;
+      if (cfg.p2name) document.getElementById('p2name').value = cfg.p2name;
+    }
+    // Load all sessions
+    const snap = await getDocs(collection(db, 'sessions'));
+    snap.forEach(docSnap => {
+      const id = docSnap.id;
+      const d = docSnap.data();
+      try {
+        if (d.p1m && document.getElementById(id+'-p1-m')) document.getElementById(id+'-p1-m').value = d.p1m;
+        if (d.p1t && document.getElementById(id+'-p1-t')) document.getElementById(id+'-p1-t').value = d.p1t;
+        if (d.p1n && document.getElementById(id+'-p1-n')) document.getElementById(id+'-p1-n').value = d.p1n;
+        if (d.p2m && document.getElementById(id+'-p2-m')) document.getElementById(id+'-p2-m').value = d.p2m;
+        if (d.p2t && document.getElementById(id+'-p2-t')) document.getElementById(id+'-p2-t').value = d.p2t;
+        if (d.p2n && document.getElementById(id+'-p2-n')) document.getElementById(id+'-p2-n').value = d.p2n;
+        // Cache in localStorage
+        localStorage.setItem('swim_' + id, JSON.stringify(d));
+      } catch(e){}
+    });
+  } catch(e) {
+    console.error('Firebase load error, falling back to localStorage:', e);
+    // Fallback to localStorage
+    Object.keys(SESSION_MAP).forEach(id => {
+      try {
+        const raw = localStorage.getItem('swim_' + id);
+        if (!raw) return;
+        const d = JSON.parse(raw);
+        if (d.p1m) document.getElementById(id+'-p1-m').value = d.p1m;
+        if (d.p1t) document.getElementById(id+'-p1-t').value = d.p1t;
+        if (d.p1n) document.getElementById(id+'-p1-n').value = d.p1n;
+        if (d.p2m) document.getElementById(id+'-p2-m').value = d.p2m;
+        if (d.p2t) document.getElementById(id+'-p2-t').value = d.p2t;
+        if (d.p2n) document.getElementById(id+'-p2-n').value = d.p2n;
+        if (d.p1name) document.getElementById('p1name').value = d.p1name;
+        if (d.p2name) document.getElementById('p2name').value = d.p2name;
+      } catch(e){}
+    });
+  }
+  updateNames();
+  rebuildLeaderboard();
+}
+
+function rebuildLeaderboard() {
+  const rows = [];
+  Object.keys(SESSION_MAP).forEach(id => {
+    try {
+      const raw = localStorage.getItem('swim_' + id);
+      if (!raw) return;
+      const d = JSON.parse(raw);
+      const info = SESSION_MAP[id];
+      rows.push({ id, info, d });
+    } catch(e){}
+  });
+  const tbody = document.getElementById('lb-body');
+  if (rows.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text2); font-size:0.8rem; text-align:center; padding:1.5rem">Guarda sesiones para ver las marcas aquí</td></tr>';
+    return;
+  }
+  tbody.innerHTML = rows.map(({ id, info, d }) => `
+    <tr>
+      <td style="font-weight:600; color:var(--agua)">${info.label}</td>
+      <td style="color:var(--text2)">${info.date}</td>
+      <td><span style="color:var(--neon)">${d.p1t||'—'}</span> <span style="color:rgba(255,255,255,0.3); font-size:0.75rem">${d.p1m ? d.p1m+'m' : ''}</span></td>
+      <td><span style="color:var(--neon2)">${d.p2t||'—'}</span> <span style="color:rgba(255,255,255,0.3); font-size:0.75rem">${d.p2m ? d.p2m+'m' : ''}</span></td>
+      <td style="color:var(--text2); font-size:0.8rem">${d.p1n||'—'}</td>
+      <td style="color:var(--text2); font-size:0.8rem">${d.p2n||'—'}</td>
+    </tr>
+  `).join('');
+}
+
+// INIT
+document.addEventListener('DOMContentLoaded', () => {
+  toggle('j1');
+  loadAll();
+});
+</script>
+
+</body>
+</html>
